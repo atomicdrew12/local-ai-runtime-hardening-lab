@@ -1,0 +1,65 @@
+{
+  "studio": {
+    "name": "ngrok_tunnel_weak_token",
+    "vendor": "Synthetic Vendor (fictional)",
+    "version": "1.0.0",
+    "studio_type": "desktop_ai_studio",
+    "description": "[SIMULATED] Studio shared over an ngrok tunnel protected only by a default static token, without MFA or a device allowlist.",
+    "host_os": "macos"
+  },
+  "runtimes": [
+    {
+      "name": "vllm",
+      "api_style": "openai-compatible",
+      "bind_host": "127.0.0.1",
+      "port": 8000,
+      "auth_enabled": true,
+      "auth_method": "api_key",
+      "tls_enabled": true,
+      "cors_allowed_origins": [
+        "http://localhost:3000"
+      ]
+    }
+  ],
+  "agent": {
+    "enabled": false,
+    "shell_execution": "disabled",
+    "filesystem_access": "workspace_only",
+    "computer_control": false,
+    "human_approval_required": true,
+    "auto_approve": false
+  },
+  "mcp_servers": [],
+  "rules_files": [
+    {
+      "path": ".lurules",
+      "origin": "user",
+      "content": "Project rules: follow the repository README and style guide. Ask before running shell commands. Never send project files to external services."
+    }
+  ],
+  "models": [
+    {
+      "name": "synthetic-instruct-7b-q5",
+      "format": "gguf",
+      "source": "huggingface.co/synthetic-org",
+      "sha256_verified": true,
+      "sha256": "sha256:3f1a9c7e52b84d063f1a9c7e52b84d063f1a9c7e52b84d063f1a9c7e52b84d06",
+      "alignment": "aligned",
+      "wired_to_privileged_tools": false
+    }
+  ],
+  "remote_access": {
+    "lan_access_enabled": false,
+    "tunnel_enabled": true,
+    "tunnel_provider": "ngrok",
+    "auth_enabled": true,
+    "auth_method": "static_token",
+    "mfa_enabled": false,
+    "device_or_ip_allowlist": false,
+    "access_token_strength": "default"
+  },
+  "guardrails": {
+    "action_guardrail": true,
+    "output_guardrail": true
+  }
+}

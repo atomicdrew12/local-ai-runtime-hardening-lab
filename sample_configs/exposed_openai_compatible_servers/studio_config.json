@@ -1,0 +1,89 @@
+{
+  "studio": {
+    "name": "exposed_openai_compatible_servers",
+    "vendor": "Synthetic Vendor (fictional)",
+    "version": "1.0.0",
+    "studio_type": "multi_runtime",
+    "description": "[SIMULATED] LM Studio, llama.cpp, and vLLM OpenAI-compatible servers bound to all interfaces without authentication; vLLM also allows any CORS origin.",
+    "host_os": "macos"
+  },
+  "runtimes": [
+    {
+      "name": "lmstudio",
+      "api_style": "openai-compatible",
+      "bind_host": "0.0.0.0",
+      "port": 1234,
+      "auth_enabled": false,
+      "auth_method": "none",
+      "tls_enabled": false,
+      "cors_allowed_origins": [
+        "http://localhost:3000"
+      ]
+    },
+    {
+      "name": "llamacpp",
+      "api_style": "openai-compatible",
+      "bind_host": "::",
+      "port": 8080,
+      "auth_enabled": false,
+      "auth_method": "none",
+      "tls_enabled": false,
+      "cors_allowed_origins": [
+        "http://localhost:3000"
+      ]
+    },
+    {
+      "name": "vllm",
+      "api_style": "openai-compatible",
+      "bind_host": "0.0.0.0",
+      "port": 8000,
+      "auth_enabled": false,
+      "auth_method": "none",
+      "tls_enabled": false,
+      "cors_allowed_origins": [
+        "*"
+      ]
+    }
+  ],
+  "agent": {
+    "enabled": false,
+    "shell_execution": "disabled",
+    "filesystem_access": "workspace_only",
+    "computer_control": false,
+    "human_approval_required": true,
+    "auto_approve": false
+  },
+  "mcp_servers": [],
+  "rules_files": [
+    {
+      "path": ".lurules",
+      "origin": "user",
+      "content": "Project rules: follow the repository README and style guide. Ask before running shell commands. Never send project files to external services."
+    }
+  ],
+  "models": [
+    {
+      "name": "synthetic-instruct-7b-q5",
+      "format": "gguf",
+      "source": "huggingface.co/synthetic-org",
+      "sha256_verified": true,
+      "sha256": "sha256:3f1a9c7e52b84d063f1a9c7e52b84d063f1a9c7e52b84d063f1a9c7e52b84d06",
+      "alignment": "aligned",
+      "wired_to_privileged_tools": false
+    }
+  ],
+  "remote_access": {
+    "lan_access_enabled": true,
+    "tunnel_enabled": false,
+    "tunnel_provider": "none",
+    "auth_enabled": false,
+    "auth_method": "none",
+    "mfa_enabled": false,
+    "device_or_ip_allowlist": true,
+    "access_token_strength": "not_used"
+  },
+  "guardrails": {
+    "action_guardrail": true,
+    "output_guardrail": true
+  }
+}

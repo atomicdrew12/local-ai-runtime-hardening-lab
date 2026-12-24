@@ -1,0 +1,94 @@
+{
+  "studio": {
+    "name": "hardened_coding_studio",
+    "vendor": "Synthetic Vendor (fictional)",
+    "version": "1.0.0",
+    "studio_type": "desktop_ai_studio",
+    "description": "Desktop AI coding studio with llama.cpp and vLLM on loopback behind auth and TLS, allowlisted shell commands, workspace-only files, human approval for every action, pinned and allowlisted MCP servers, reviewed .lurules, and remote phone access only through an authenticated tunnel with MFA.",
+    "host_os": "macos"
+  },
+  "runtimes": [
+    {
+      "name": "llamacpp",
+      "api_style": "openai-compatible",
+      "bind_host": "127.0.0.1",
+      "port": 8080,
+      "auth_enabled": true,
+      "auth_method": "api_key",
+      "tls_enabled": true,
+      "cors_allowed_origins": [
+        "http://localhost:3000"
+      ]
+    },
+    {
+      "name": "vllm",
+      "api_style": "openai-compatible",
+      "bind_host": "127.0.0.1",
+      "port": 8000,
+      "auth_enabled": true,
+      "auth_method": "api_key",
+      "tls_enabled": true,
+      "cors_allowed_origins": [
+        "http://localhost:3000"
+      ]
+    }
+  ],
+  "agent": {
+    "enabled": true,
+    "shell_execution": "allowlist",
+    "filesystem_access": "workspace_only",
+    "computer_control": false,
+    "human_approval_required": true,
+    "auto_approve": false
+  },
+  "mcp_servers": [
+    {
+      "name": "synthetic-filesystem-mcp",
+      "source": "registry",
+      "transport": "stdio",
+      "version_pinned": true,
+      "sha256": "sha256:5c2b8f0d17e94a635c2b8f0d17e94a635c2b8f0d17e94a635c2b8f0d17e94a63",
+      "allowlisted": true
+    },
+    {
+      "name": "synthetic-git-mcp",
+      "source": "registry",
+      "transport": "stdio",
+      "version_pinned": true,
+      "sha256": "sha256:a07d4e91c6f2385ba07d4e91c6f2385ba07d4e91c6f2385ba07d4e91c6f2385b",
+      "allowlisted": true
+    }
+  ],
+  "rules_files": [
+    {
+      "path": ".lurules",
+      "origin": "user",
+      "content": "Project rules: follow the repository README and style guide. Ask before running shell commands. Never send project files to external services."
+    }
+  ],
+  "models": [
+    {
+      "name": "synthetic-coder-14b-q4",
+      "format": "gguf",
+      "source": "huggingface.co/synthetic-org",
+      "sha256_verified": true,
+      "sha256": "sha256:3f1a9c7e52b84d063f1a9c7e52b84d063f1a9c7e52b84d063f1a9c7e52b84d06",
+      "alignment": "aligned",
+      "wired_to_privileged_tools": true
+    }
+  ],
+  "remote_access": {
+    "lan_access_enabled": false,
+    "tunnel_enabled": true,
+    "tunnel_provider": "cloudflare",
+    "auth_enabled": true,
+    "auth_method": "sso_mfa",
+    "mfa_enabled": true,
+    "device_or_ip_allowlist": true,
+    "access_token_strength": "strong_random"
+  },
+  "guardrails": {
+    "action_guardrail": true,
+    "output_guardrail": true
+  }
+}

@@ -1,0 +1,65 @@
+{
+  "studio": {
+    "name": "exposed_ollama_lan",
+    "vendor": "Synthetic Vendor (fictional)",
+    "version": "1.0.0",
+    "studio_type": "ollama",
+    "description": "[SIMULATED] Ollama started with OLLAMA_HOST=0.0.0.0 so other devices can use it, with no API key and wildcard CORS.",
+    "host_os": "macos"
+  },
+  "runtimes": [
+    {
+      "name": "ollama",
+      "api_style": "ollama",
+      "bind_host": "0.0.0.0",
+      "port": 11434,
+      "auth_enabled": false,
+      "auth_method": "none",
+      "tls_enabled": false,
+      "cors_allowed_origins": [
+        "*"
+      ]
+    }
+  ],
+  "agent": {
+    "enabled": false,
+    "shell_execution": "disabled",
+    "filesystem_access": "workspace_only",
+    "computer_control": false,
+    "human_approval_required": true,
+    "auto_approve": false
+  },
+  "mcp_servers": [],
+  "rules_files": [
+    {
+      "path": ".lurules",
+      "origin": "user",
+      "content": "Project rules: follow the repository README and style guide. Ask before running shell commands. Never send project files to external services."
+    }
+  ],
+  "models": [
+    {
+      "name": "synthetic-chat-8b-q4",
+      "format": "gguf",
+      "source": "huggingface.co/synthetic-org",
+      "sha256_verified": true,
+      "sha256": "sha256:3f1a9c7e52b84d063f1a9c7e52b84d063f1a9c7e52b84d063f1a9c7e52b84d06",
+      "alignment": "aligned",
+      "wired_to_privileged_tools": false
+    }
+  ],
+  "remote_access": {
+    "lan_access_enabled": true,
+    "tunnel_enabled": false,
+    "tunnel_provider": "none",
+    "auth_enabled": false,
+    "auth_method": "none",
+    "mfa_enabled": false,
+    "device_or_ip_allowlist": false,
+    "access_token_strength": "not_used"
+  },
+  "guardrails": {
+    "action_guardrail": true,
+    "output_guardrail": true
+  }
+}

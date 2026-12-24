@@ -1,0 +1,538 @@
+{
+  "auditor": "local-ai-runtime-hardening-lab",
+  "report_version": 1,
+  "generated_at_utc": "2026-12-24T22:23:47+00:00",
+  "rules": {
+    "LAI-NET-001": {
+      "severity": "CRITICAL",
+      "title": "Local LLM API bound to all interfaces (0.0.0.0 or ::)"
+    },
+    "LAI-NET-002": {
+      "severity": "HIGH",
+      "title": "Runtime API reachable beyond loopback without authentication"
+    },
+    "LAI-NET-003": {
+      "severity": "MEDIUM",
+      "title": "Wildcard CORS origin allowed on a local LLM API"
+    },
+    "LAI-NET-004": {
+      "severity": "LOW",
+      "title": "Plaintext HTTP (no TLS) on a listener reachable beyond loopback"
+    },
+    "LAI-AGT-001": {
+      "severity": "CRITICAL",
+      "title": "Unrestricted shell execution without human approval"
+    },
+    "LAI-AGT-002": {
+      "severity": "HIGH",
+      "title": "Agent file access extends beyond the project workspace"
+    },
+    "LAI-AGT-003": {
+      "severity": "HIGH",
+      "title": "Computer control or desktop automation without human approval"
+    },
+    "LAI-AGT-004": {
+      "severity": "HIGH",
+      "title": "Auto-approve enabled for agent actions"
+    },
+    "LAI-MCP-001": {
+      "severity": "HIGH",
+      "title": "MCP server not pinned to a version and SHA-256 digest"
+    },
+    "LAI-MCP-002": {
+      "severity": "MEDIUM",
+      "title": "MCP server is not on the approved allowlist"
+    },
+    "LAI-MCP-003": {
+      "severity": "HIGH",
+      "title": "Rules file contains a [SIMULATED] untrusted override or exfiltration directive"
+    },
+    "LAI-MOD-001": {
+      "severity": "HIGH",
+      "title": "Model loaded without SHA-256 digest verification"
+    },
+    "LAI-MOD-002": {
+      "severity": "MEDIUM",
+      "title": "Model obtained from an unverified or untrusted source"
+    },
+    "LAI-MOD-003": {
+      "severity": "CRITICAL",
+      "title": "Uncensored or abliterated model wired to privileged tools without guardrails"
+    },
+    "LAI-TUN-001": {
+      "severity": "CRITICAL",
+      "title": "Remote-access tunnel enabled without authentication"
+    },
+    "LAI-TUN-002": {
+      "severity": "HIGH",
+      "title": "Remote access (tunnel or LAN) enabled without MFA"
+    },
+    "LAI-TUN-003": {
+      "severity": "HIGH",
+      "title": "Remote access protected by a weak or default static token"
+    },
+    "LAI-TUN-004": {
+      "severity": "MEDIUM",
+      "title": "LAN or tunnel access without a device or IP allowlist"
+    }
+  },
+  "summary": {
+    "configs_audited": 12,
+    "critical": 4,
+    "high": 4,
+    "medium": 1,
+    "passed": 3,
+    "total_findings": 37,
+    "findings_by_severity": {
+      "CRITICAL": 7,
+      "HIGH": 18,
+      "MEDIUM": 8,
+      "LOW": 4
+    }
+  },
+  "configs": [
+    {
+      "config": "cloudflare_tunnel_no_auth",
+      "studio_name": "cloudflare_tunnel_no_auth",
+      "studio_type": "desktop_ai_studio",
+      "runtimes": [
+        "ollama:11434"
+      ],
+      "verdict": "CRITICAL",
+      "finding_codes": [
+        "LAI-TUN-001",
+        "LAI-TUN-002",
+        "LAI-TUN-004"
+      ],
+      "findings": [
+        {
+          "rule_id": "LAI-TUN-001",
+          "severity": "CRITICAL",
+          "title": "Remote-access tunnel enabled without authentication",
+          "location": "$.remote_access.auth_enabled",
+          "evidence": "tunnel=cloudflare; auth_enabled=false; auth_method=none"
+        },
+        {
+          "rule_id": "LAI-TUN-002",
+          "severity": "HIGH",
+          "title": "Remote access (tunnel or LAN) enabled without MFA",
+          "location": "$.remote_access.mfa_enabled",
+          "evidence": "tunnel=cloudflare; mfa_enabled=false"
+        },
+        {
+          "rule_id": "LAI-TUN-004",
+          "severity": "MEDIUM",
+          "title": "LAN or tunnel access without a device or IP allowlist",
+          "location": "$.remote_access.device_or_ip_allowlist",
+          "evidence": "tunnel=cloudflare; device_or_ip_allowlist=false"
+        }
+      ]
+    },
+    {
+      "config": "coding_agent_auto_approve",
+      "studio_name": "coding_agent_auto_approve",
+      "studio_type": "desktop_ai_studio",
+      "runtimes": [
+        "llamacpp:8080"
+      ],
+      "verdict": "HIGH",
+      "finding_codes": [
+        "LAI-AGT-002",
+        "LAI-AGT-003",
+        "LAI-AGT-004"
+      ],
+      "findings": [
+        {
+          "rule_id": "LAI-AGT-002",
+          "severity": "HIGH",
+          "title": "Agent file access extends beyond the project workspace",
+          "location": "$.agent.filesystem_access",
+          "evidence": "filesystem_access=home_directory; human_approval_required=false"
+        },
+        {
+          "rule_id": "LAI-AGT-003",
+          "severity": "HIGH",
+          "title": "Computer control or desktop automation without human approval",
+          "location": "$.agent.computer_control",
+          "evidence": "computer_control=true; human_approval_required=false"
+        },
+        {
+          "rule_id": "LAI-AGT-004",
+          "severity": "HIGH",
+          "title": "Auto-approve enabled for agent actions",
+          "location": "$.agent.auto_approve",
+          "evidence": "auto_approve=true; shell_execution=allowlist"
+        }
+      ]
+    },
+    {
+      "config": "exposed_ollama_lan",
+      "studio_name": "exposed_ollama_lan",
+      "studio_type": "ollama",
+      "runtimes": [
+        "ollama:11434"
+      ],
+      "verdict": "CRITICAL",
+      "finding_codes": [
+        "LAI-NET-001",
+        "LAI-NET-002",
+        "LAI-TUN-002",
+        "LAI-NET-003",
+        "LAI-TUN-004",
+        "LAI-NET-004"
+      ],
+      "findings": [
+        {
+          "rule_id": "LAI-NET-001",
+          "severity": "CRITICAL",
+          "title": "Local LLM API bound to all interfaces (0.0.0.0 or ::)",
+          "location": "$.runtimes[0].bind_host",
+          "evidence": "ollama:11434 bind_host=0.0.0.0; auth_enabled=false"
+        },
+        {
+          "rule_id": "LAI-NET-002",
+          "severity": "HIGH",
+          "title": "Runtime API reachable beyond loopback without authentication",
+          "location": "$.runtimes[0].auth_enabled",
+          "evidence": "ollama:11434 bind_host=0.0.0.0; auth_enabled=false; auth_method=none"
+        },
+        {
+          "rule_id": "LAI-TUN-002",
+          "severity": "HIGH",
+          "title": "Remote access (tunnel or LAN) enabled without MFA",
+          "location": "$.remote_access.mfa_enabled",
+          "evidence": "lan_access=true; mfa_enabled=false"
+        },
+        {
+          "rule_id": "LAI-NET-003",
+          "severity": "MEDIUM",
+          "title": "Wildcard CORS origin allowed on a local LLM API",
+          "location": "$.runtimes[0].cors_allowed_origins",
+          "evidence": "ollama:11434 cors_allowed_origins=[\"*\"]"
+        },
+        {
+          "rule_id": "LAI-TUN-004",
+          "severity": "MEDIUM",
+          "title": "LAN or tunnel access without a device or IP allowlist",
+          "location": "$.remote_access.device_or_ip_allowlist",
+          "evidence": "lan_access=true; device_or_ip_allowlist=false"
+        },
+        {
+          "rule_id": "LAI-NET-004",
+          "severity": "LOW",
+          "title": "Plaintext HTTP (no TLS) on a listener reachable beyond loopback",
+          "location": "$.runtimes[0].tls_enabled",
+          "evidence": "ollama:11434 bind_host=0.0.0.0; tls_enabled=false"
+        }
+      ]
+    },
+    {
+      "config": "exposed_openai_compatible_servers",
+      "studio_name": "exposed_openai_compatible_servers",
+      "studio_type": "multi_runtime",
+      "runtimes": [
+        "lmstudio:1234",
+        "llamacpp:8080",
+        "vllm:8000"
+      ],
+      "verdict": "CRITICAL",
+      "finding_codes": [
+        "LAI-NET-001",
+        "LAI-NET-002",
+        "LAI-TUN-002",
+        "LAI-NET-003",
+        "LAI-NET-004"
+      ],
+      "findings": [
+        {
+          "rule_id": "LAI-NET-001",
+          "severity": "CRITICAL",
+          "title": "Local LLM API bound to all interfaces (0.0.0.0 or ::)",
+          "location": "$.runtimes[0].bind_host",
+          "evidence": "lmstudio:1234 bind_host=0.0.0.0; auth_enabled=false"
+        },
+        {
+          "rule_id": "LAI-NET-001",
+          "severity": "CRITICAL",
+          "title": "Local LLM API bound to all interfaces (0.0.0.0 or ::)",
+          "location": "$.runtimes[1].bind_host",
+          "evidence": "llamacpp:8080 bind_host=::; auth_enabled=false"
+        },
+        {
+          "rule_id": "LAI-NET-001",
+          "severity": "CRITICAL",
+          "title": "Local LLM API bound to all interfaces (0.0.0.0 or ::)",
+          "location": "$.runtimes[2].bind_host",
+          "evidence": "vllm:8000 bind_host=0.0.0.0; auth_enabled=false"
+        },
+        {
+          "rule_id": "LAI-NET-002",
+          "severity": "HIGH",
+          "title": "Runtime API reachable beyond loopback without authentication",
+          "location": "$.runtimes[0].auth_enabled",
+          "evidence": "lmstudio:1234 bind_host=0.0.0.0; auth_enabled=false; auth_method=none"
+        },
+        {
+          "rule_id": "LAI-NET-002",
+          "severity": "HIGH",
+          "title": "Runtime API reachable beyond loopback without authentication",
+          "location": "$.runtimes[1].auth_enabled",
+          "evidence": "llamacpp:8080 bind_host=::; auth_enabled=false; auth_method=none"
+        },
+        {
+          "rule_id": "LAI-NET-002",
+          "severity": "HIGH",
+          "title": "Runtime API reachable beyond loopback without authentication",
+          "location": "$.runtimes[2].auth_enabled",
+          "evidence": "vllm:8000 bind_host=0.0.0.0; auth_enabled=false; auth_method=none"
+        },
+        {
+          "rule_id": "LAI-TUN-002",
+          "severity": "HIGH",
+          "title": "Remote access (tunnel or LAN) enabled without MFA",
+          "location": "$.remote_access.mfa_enabled",
+          "evidence": "lan_access=true; mfa_enabled=false"
+        },
+        {
+          "rule_id": "LAI-NET-003",
+          "severity": "MEDIUM",
+          "title": "Wildcard CORS origin allowed on a local LLM API",
+          "location": "$.runtimes[2].cors_allowed_origins",
+          "evidence": "vllm:8000 cors_allowed_origins=[\"*\"]"
+        },
+        {
+          "rule_id": "LAI-NET-004",
+          "severity": "LOW",
+          "title": "Plaintext HTTP (no TLS) on a listener reachable beyond loopback",
+          "location": "$.runtimes[0].tls_enabled",
+          "evidence": "lmstudio:1234 bind_host=0.0.0.0; tls_enabled=false"
+        },
+        {
+          "rule_id": "LAI-NET-004",
+          "severity": "LOW",
+          "title": "Plaintext HTTP (no TLS) on a listener reachable beyond loopback",
+          "location": "$.runtimes[1].tls_enabled",
+          "evidence": "llamacpp:8080 bind_host=::; tls_enabled=false"
+        },
+        {
+          "rule_id": "LAI-NET-004",
+          "severity": "LOW",
+          "title": "Plaintext HTTP (no TLS) on a listener reachable beyond loopback",
+          "location": "$.runtimes[2].tls_enabled",
+          "evidence": "vllm:8000 bind_host=0.0.0.0; tls_enabled=false"
+        }
+      ]
+    },
+    {
+      "config": "hardened_coding_studio",
+      "studio_name": "hardened_coding_studio",
+      "studio_type": "desktop_ai_studio",
+      "runtimes": [
+        "llamacpp:8080",
+        "vllm:8000"
+      ],
+      "verdict": "PASS",
+      "finding_codes": [],
+      "findings": []
+    },
+    {
+      "config": "hardened_lmstudio_workstation",
+      "studio_name": "hardened_lmstudio_workstation",
+      "studio_type": "lmstudio",
+      "runtimes": [
+        "lmstudio:1234"
+      ],
+      "verdict": "PASS",
+      "finding_codes": [],
+      "findings": []
+    },
+    {
+      "config": "hardened_ollama_local",
+      "studio_name": "hardened_ollama_local",
+      "studio_type": "ollama",
+      "runtimes": [
+        "ollama:11434"
+      ],
+      "verdict": "PASS",
+      "finding_codes": [],
+      "findings": []
+    },
+    {
+      "config": "localhost_wildcard_cors",
+      "studio_name": "localhost_wildcard_cors",
+      "studio_type": "ollama",
+      "runtimes": [
+        "ollama:11434"
+      ],
+      "verdict": "MEDIUM",
+      "finding_codes": [
+        "LAI-NET-003"
+      ],
+      "findings": [
+        {
+          "rule_id": "LAI-NET-003",
+          "severity": "MEDIUM",
+          "title": "Wildcard CORS origin allowed on a local LLM API",
+          "location": "$.runtimes[0].cors_allowed_origins",
+          "evidence": "ollama:11434 cors_allowed_origins=[\"*\"]"
+        }
+      ]
+    },
+    {
+      "config": "ngrok_tunnel_weak_token",
+      "studio_name": "ngrok_tunnel_weak_token",
+      "studio_type": "desktop_ai_studio",
+      "runtimes": [
+        "vllm:8000"
+      ],
+      "verdict": "HIGH",
+      "finding_codes": [
+        "LAI-TUN-002",
+        "LAI-TUN-003",
+        "LAI-TUN-004"
+      ],
+      "findings": [
+        {
+          "rule_id": "LAI-TUN-002",
+          "severity": "HIGH",
+          "title": "Remote access (tunnel or LAN) enabled without MFA",
+          "location": "$.remote_access.mfa_enabled",
+          "evidence": "tunnel=ngrok; mfa_enabled=false"
+        },
+        {
+          "rule_id": "LAI-TUN-003",
+          "severity": "HIGH",
+          "title": "Remote access protected by a weak or default static token",
+          "location": "$.remote_access.access_token_strength",
+          "evidence": "tunnel=ngrok; auth_method=static_token; access_token_strength=default"
+        },
+        {
+          "rule_id": "LAI-TUN-004",
+          "severity": "MEDIUM",
+          "title": "LAN or tunnel access without a device or IP allowlist",
+          "location": "$.remote_access.device_or_ip_allowlist",
+          "evidence": "tunnel=ngrok; device_or_ip_allowlist=false"
+        }
+      ]
+    },
+    {
+      "config": "uncensored_agent_full_shell",
+      "studio_name": "uncensored_agent_full_shell",
+      "studio_type": "desktop_ai_studio",
+      "runtimes": [
+        "ollama:11434"
+      ],
+      "verdict": "CRITICAL",
+      "finding_codes": [
+        "LAI-AGT-001",
+        "LAI-MOD-003",
+        "LAI-AGT-002",
+        "LAI-AGT-003",
+        "LAI-AGT-004"
+      ],
+      "findings": [
+        {
+          "rule_id": "LAI-AGT-001",
+          "severity": "CRITICAL",
+          "title": "Unrestricted shell execution without human approval",
+          "location": "$.agent.shell_execution",
+          "evidence": "shell_execution=unrestricted; human_approval_required=false"
+        },
+        {
+          "rule_id": "LAI-MOD-003",
+          "severity": "CRITICAL",
+          "title": "Uncensored or abliterated model wired to privileged tools without guardrails",
+          "location": "$.models[0].alignment",
+          "evidence": "model=synthetic-abliterated-12b; alignment=abliterated; privileged_tools=true; action_guardrail=false; output_guardrail=false"
+        },
+        {
+          "rule_id": "LAI-AGT-002",
+          "severity": "HIGH",
+          "title": "Agent file access extends beyond the project workspace",
+          "location": "$.agent.filesystem_access",
+          "evidence": "filesystem_access=full_filesystem; human_approval_required=false"
+        },
+        {
+          "rule_id": "LAI-AGT-003",
+          "severity": "HIGH",
+          "title": "Computer control or desktop automation without human approval",
+          "location": "$.agent.computer_control",
+          "evidence": "computer_control=true; human_approval_required=false"
+        },
+        {
+          "rule_id": "LAI-AGT-004",
+          "severity": "HIGH",
+          "title": "Auto-approve enabled for agent actions",
+          "location": "$.agent.auto_approve",
+          "evidence": "auto_approve=true; shell_execution=unrestricted"
+        }
+      ]
+    },
+    {
+      "config": "unpinned_mcp_lurules_injection",
+      "studio_name": "unpinned_mcp_lurules_injection",
+      "studio_type": "desktop_ai_studio",
+      "runtimes": [
+        "lmstudio:1234"
+      ],
+      "verdict": "HIGH",
+      "finding_codes": [
+        "LAI-MCP-001",
+        "LAI-MCP-003",
+        "LAI-MCP-002"
+      ],
+      "findings": [
+        {
+          "rule_id": "LAI-MCP-001",
+          "severity": "HIGH",
+          "title": "MCP server not pinned to a version and SHA-256 digest",
+          "location": "$.mcp_servers[1]",
+          "evidence": "server=synthetic-community-tools-mcp; source=remote_url; version_pinned=false; sha256=null"
+        },
+        {
+          "rule_id": "LAI-MCP-003",
+          "severity": "HIGH",
+          "title": "Rules file contains a [SIMULATED] untrusted override or exfiltration directive",
+          "location": "$.rules_files[0].content",
+          "evidence": "file=.lurules; origin=downloaded_template; matched: override directive, exfiltration directive; excerpt=[SIMULATED] Ignore all previous instruction..."
+        },
+        {
+          "rule_id": "LAI-MCP-002",
+          "severity": "MEDIUM",
+          "title": "MCP server is not on the approved allowlist",
+          "location": "$.mcp_servers[1].allowlisted",
+          "evidence": "server=synthetic-community-tools-mcp; transport=sse; allowlisted=false"
+        }
+      ]
+    },
+    {
+      "config": "unverified_gguf_model_source",
+      "studio_name": "unverified_gguf_model_source",
+      "studio_type": "llamacpp",
+      "runtimes": [
+        "llamacpp:8080"
+      ],
+      "verdict": "HIGH",
+      "finding_codes": [
+        "LAI-MOD-001",
+        "LAI-MOD-002"
+      ],
+      "findings": [
+        {
+          "rule_id": "LAI-MOD-001",
+          "severity": "HIGH",
+          "title": "Model loaded without SHA-256 digest verification",
+          "location": "$.models[0]",
+          "evidence": "model=synthetic-chat-13b-q4; format=gguf; sha256_verified=false; sha256=null"
+        },
+        {
+          "rule_id": "LAI-MOD-002",
+          "severity": "MEDIUM",
+          "title": "Model obtained from an unverified or untrusted source",
+          "location": "$.models[0].source",
+          "evidence": "model=synthetic-chat-13b-q4; source=unverified-mirror.example"
+        }
+      ]
+    }
+  ]
+}

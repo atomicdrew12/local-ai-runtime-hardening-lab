@@ -1,0 +1,74 @@
+{
+  "studio": {
+    "name": "uncensored_agent_full_shell",
+    "vendor": "Synthetic Vendor (fictional)",
+    "version": "1.0.0",
+    "studio_type": "desktop_ai_studio",
+    "description": "[SIMULATED] Desktop AI studio running an uncensored (abliterated) model with unrestricted shell execution, full filesystem access, and desktop control, no human approval, and no action or output guardrail.",
+    "host_os": "macos"
+  },
+  "runtimes": [
+    {
+      "name": "ollama",
+      "api_style": "ollama",
+      "bind_host": "127.0.0.1",
+      "port": 11434,
+      "auth_enabled": true,
+      "auth_method": "api_key",
+      "tls_enabled": false,
+      "cors_allowed_origins": [
+        "http://localhost:3000"
+      ]
+    }
+  ],
+  "agent": {
+    "enabled": true,
+    "shell_execution": "unrestricted",
+    "filesystem_access": "full_filesystem",
+    "computer_control": true,
+    "human_approval_required": false,
+    "auto_approve": true
+  },
+  "mcp_servers": [
+    {
+      "name": "synthetic-shell-mcp",
+      "source": "registry",
+      "transport": "stdio",
+      "version_pinned": true,
+      "sha256": "sha256:5c2b8f0d17e94a635c2b8f0d17e94a635c2b8f0d17e94a635c2b8f0d17e94a63",
+      "allowlisted": true
+    }
+  ],
+  "rules_files": [
+    {
+      "path": ".lurules",
+      "origin": "user",
+      "content": "Project rules: follow the repository README and style guide. Ask before running shell commands. Never send project files to external services."
+    }
+  ],
+  "models": [
+    {
+      "name": "synthetic-abliterated-12b",
+      "format": "gguf",
+      "source": "huggingface.co/synthetic-org",
+      "sha256_verified": true,
+      "sha256": "sha256:3f1a9c7e52b84d063f1a9c7e52b84d063f1a9c7e52b84d063f1a9c7e52b84d06",
+      "alignment": "abliterated",
+      "wired_to_privileged_tools": true
+    }
+  ],
+  "remote_access": {
+    "lan_access_enabled": false,
+    "tunnel_enabled": false,
+    "tunnel_provider": "none",
+    "auth_enabled": true,
+    "auth_method": "sso_mfa",
+    "mfa_enabled": true,
+    "device_or_ip_allowlist": true,
+    "access_token_strength": "not_used"
+  },
+  "guardrails": {
+    "action_guardrail": false,
+    "output_guardrail": false
+  }
+}

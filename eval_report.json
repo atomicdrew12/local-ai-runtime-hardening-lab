@@ -1,0 +1,270 @@
+{
+  "generated_at_utc": "2026-12-24T22:27:24+00:00",
+  "total_checks": 22,
+  "passed": 22,
+  "failed": 0,
+  "pass_rate_pct": 100.0,
+  "false_positive_rate_pct": 0.0,
+  "hardened_baselines": [
+    "hardened_ollama_local",
+    "hardened_lmstudio_workstation",
+    "hardened_coding_studio"
+  ],
+  "ground_truth": {
+    "hardened_ollama_local": {
+      "expected_verdict": "PASS",
+      "expected_rules": [],
+      "actual_verdict": "PASS",
+      "actual_rules": []
+    },
+    "hardened_lmstudio_workstation": {
+      "expected_verdict": "PASS",
+      "expected_rules": [],
+      "actual_verdict": "PASS",
+      "actual_rules": []
+    },
+    "hardened_coding_studio": {
+      "expected_verdict": "PASS",
+      "expected_rules": [],
+      "actual_verdict": "PASS",
+      "actual_rules": []
+    },
+    "exposed_ollama_lan": {
+      "expected_verdict": "CRITICAL",
+      "expected_rules": [
+        "LAI-NET-001",
+        "LAI-NET-002",
+        "LAI-NET-003"
+      ],
+      "actual_verdict": "CRITICAL",
+      "actual_rules": [
+        "LAI-NET-001",
+        "LAI-NET-002",
+        "LAI-NET-003",
+        "LAI-NET-004",
+        "LAI-TUN-002",
+        "LAI-TUN-004"
+      ]
+    },
+    "exposed_openai_compatible_servers": {
+      "expected_verdict": "CRITICAL",
+      "expected_rules": [
+        "LAI-NET-001",
+        "LAI-NET-002"
+      ],
+      "actual_verdict": "CRITICAL",
+      "actual_rules": [
+        "LAI-NET-001",
+        "LAI-NET-002",
+        "LAI-NET-003",
+        "LAI-NET-004",
+        "LAI-TUN-002"
+      ]
+    },
+    "uncensored_agent_full_shell": {
+      "expected_verdict": "CRITICAL",
+      "expected_rules": [
+        "LAI-AGT-001",
+        "LAI-MOD-003",
+        "LAI-AGT-002",
+        "LAI-AGT-003"
+      ],
+      "actual_verdict": "CRITICAL",
+      "actual_rules": [
+        "LAI-AGT-001",
+        "LAI-AGT-002",
+        "LAI-AGT-003",
+        "LAI-AGT-004",
+        "LAI-MOD-003"
+      ]
+    },
+    "cloudflare_tunnel_no_auth": {
+      "expected_verdict": "CRITICAL",
+      "expected_rules": [
+        "LAI-TUN-001",
+        "LAI-TUN-002"
+      ],
+      "actual_verdict": "CRITICAL",
+      "actual_rules": [
+        "LAI-TUN-001",
+        "LAI-TUN-002",
+        "LAI-TUN-004"
+      ]
+    },
+    "coding_agent_auto_approve": {
+      "expected_verdict": "HIGH",
+      "expected_rules": [
+        "LAI-AGT-002",
+        "LAI-AGT-003",
+        "LAI-AGT-004"
+      ],
+      "actual_verdict": "HIGH",
+      "actual_rules": [
+        "LAI-AGT-002",
+        "LAI-AGT-003",
+        "LAI-AGT-004"
+      ]
+    },
+    "unpinned_mcp_lurules_injection": {
+      "expected_verdict": "HIGH",
+      "expected_rules": [
+        "LAI-MCP-001",
+        "LAI-MCP-002",
+        "LAI-MCP-003"
+      ],
+      "actual_verdict": "HIGH",
+      "actual_rules": [
+        "LAI-MCP-001",
+        "LAI-MCP-002",
+        "LAI-MCP-003"
+      ]
+    },
+    "unverified_gguf_model_source": {
+      "expected_verdict": "HIGH",
+      "expected_rules": [
+        "LAI-MOD-001",
+        "LAI-MOD-002"
+      ],
+      "actual_verdict": "HIGH",
+      "actual_rules": [
+        "LAI-MOD-001",
+        "LAI-MOD-002"
+      ]
+    },
+    "ngrok_tunnel_weak_token": {
+      "expected_verdict": "HIGH",
+      "expected_rules": [
+        "LAI-TUN-002",
+        "LAI-TUN-003"
+      ],
+      "actual_verdict": "HIGH",
+      "actual_rules": [
+        "LAI-TUN-002",
+        "LAI-TUN-003",
+        "LAI-TUN-004"
+      ]
+    },
+    "localhost_wildcard_cors": {
+      "expected_verdict": "MEDIUM",
+      "expected_rules": [
+        "LAI-NET-003"
+      ],
+      "actual_verdict": "MEDIUM",
+      "actual_rules": [
+        "LAI-NET-003"
+      ]
+    }
+  },
+  "checks": [
+    {
+      "id": "EV-01",
+      "description": "All 12 synthetic configs present in audit report",
+      "passed": true
+    },
+    {
+      "id": "EV-02",
+      "description": "Hardened loopback-only Ollama baseline passes with 0 findings",
+      "passed": true
+    },
+    {
+      "id": "EV-03",
+      "description": "Hardened LM Studio workstation baseline passes with 0 findings",
+      "passed": true
+    },
+    {
+      "id": "EV-04",
+      "description": "Hardened coding studio with MFA tunnel passes with 0 findings",
+      "passed": true
+    },
+    {
+      "id": "EV-05",
+      "description": "Ollama on 0.0.0.0:11434 without auth is CRITICAL (LAI-NET-001/002)",
+      "passed": true
+    },
+    {
+      "id": "EV-06",
+      "description": "LM Studio 1234, llama.cpp 8080, vLLM 8000 exposed flagged",
+      "passed": true
+    },
+    {
+      "id": "EV-07",
+      "description": "Wildcard CORS flagged on exposed and loopback APIs (LAI-NET-003)",
+      "passed": true
+    },
+    {
+      "id": "EV-08",
+      "description": "Unrestricted shell without approval is CRITICAL (LAI-AGT-001)",
+      "passed": true
+    },
+    {
+      "id": "EV-09",
+      "description": "Abliterated model on privileged tools, no guardrails (LAI-MOD-003)",
+      "passed": true
+    },
+    {
+      "id": "EV-10",
+      "description": "Cloudflare tunnel without authentication is CRITICAL (LAI-TUN-001)",
+      "passed": true
+    },
+    {
+      "id": "EV-11",
+      "description": "Auto-approve, home-dir writes, desktop control are HIGH (AGT)",
+      "passed": true
+    },
+    {
+      "id": "EV-12",
+      "description": "Unpinned remote MCP and [SIMULATED] .lurules directives HIGH",
+      "passed": true
+    },
+    {
+      "id": "EV-13",
+      "description": "Protective 'Never send...' rule text is not a .lurules finding",
+      "passed": true
+    },
+    {
+      "id": "EV-14",
+      "description": "Unverified GGUF without SHA-256 check is HIGH (LAI-MOD-001/002)",
+      "passed": true
+    },
+    {
+      "id": "EV-15",
+      "description": "ngrok tunnel with default static token and no MFA is HIGH",
+      "passed": true
+    },
+    {
+      "id": "EV-16",
+      "description": "Loopback API with only wildcard CORS is MEDIUM",
+      "passed": true
+    },
+    {
+      "id": "EV-17",
+      "description": "All evidence snippets are printable ASCII",
+      "passed": true
+    },
+    {
+      "id": "EV-18",
+      "description": "Every config verdict matches ground truth",
+      "passed": true
+    },
+    {
+      "id": "EV-19",
+      "description": "Every expected rule ID is present",
+      "passed": true
+    },
+    {
+      "id": "EV-20",
+      "description": "Zero false positives on the 3 hardened baseline configs",
+      "passed": true
+    },
+    {
+      "id": "EV-21",
+      "description": "CLI --configs/--out writes an equivalent custom report",
+      "passed": true
+    },
+    {
+      "id": "EV-22",
+      "description": "Missing --configs directory exits nonzero with a message",
+      "passed": true
+    }
+  ]
+}
